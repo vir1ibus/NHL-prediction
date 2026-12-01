@@ -1,0 +1,36 @@
+/data/*
+!/data/.gitkeep
+/models/*
+!/models/.gitkeep
+/runtime/*
+!/runtime/.gitkeep
+/app/interface/offline/
+
+# Окружение и временные файлы
+/app/vendor/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.log
+*.tmp
+*.sqlite*
+*.db
+*.zip
+!config/frozen_sources.zip
+!tests/evidence/*.zip
+*.tar
+
+# Локальные параметры доступа
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
