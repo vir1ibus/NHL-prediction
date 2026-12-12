@@ -1,0 +1,25 @@
+{
+  "decision": {
+    "frozen_sha256": "f99c41c582cfb9a3b0a9dacdd6d07858186b638e138873db283dd7efaabd579a",
+    "gate": {
+      "brier_ci95": [
+        0.0,
+        0.0
+      ],
+      "brier_improvement": 0.0,
+      "chosen_alpha": 0.0,
+      "missing_control_metrics": [
+        "player_time_positive_mae_mode"
+      ],
+      "passed": false,
+      "worse_control_metrics": []
+    },
+    "operational_alpha": 0.0,
+    "outcome": "keep_alpha_zero",
+    "reason": "DEVELOPMENT_RETAINED_BASELINE",
+    "rule": "conditional-elo-outcome-tilt-v1",
+    "selection_sha256": "bb786bf9e5b20552361f50146eda4a0bf802213b6d7518cb4624ea80f5036475",
+    "test_sha256": "6b3deebf46c56268a2d4a1f137d4f8c5b055727ec4e0cbbca186b3f021d0f0f3"
+  },
+  "sha256": "ab4df5d8652b8a8ec31950c0f9884c087019444c85abb4915bba8acf8ba11113"
+}
