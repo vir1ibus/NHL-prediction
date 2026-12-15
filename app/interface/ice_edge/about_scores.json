@@ -1,0 +1,63 @@
+{
+  "seasons": [
+    2024,
+    2025
+  ],
+  "evaluation": "a7f443d9319448118d38d706cd16631c43d6a1b4c787f313c59b443a5b3d1e7a",
+  "metrics": {
+    "shots": {
+      "games": 2622,
+      "observations": 116459,
+      "value": 0.5831218748,
+      "base": 1.081224122,
+      "median": 0.8294453529,
+      "mean": 0.8937531205,
+      "fallback": 0
+    },
+    "time": {
+      "games": 2026,
+      "observations": 71685,
+      "value": 78.5138186323,
+      "base": 113.5446455312,
+      "median": 108.1354301972,
+      "mean": 108.1387806082,
+      "fallback": 52
+    },
+    "result": {
+      "games": 2592,
+      "observations": 2592,
+      "value": 1.0577493352,
+      "base": 1.1065261534,
+      "fallback": 1
+    },
+    "player_goals": {
+      "games": 2622,
+      "observations": 114450,
+      "value": 0.1122056679,
+      "base": 0.229116798,
+      "fallback": 0
+    },
+    "team_shots": {
+      "games": 2584,
+      "observations": 4842,
+      "value": 3.4010008244,
+      "base": 5.3167287094,
+      "fallback": 1
+    },
+    "team_goals": {
+      "games": 2618,
+      "observations": 5210,
+      "value": 0.9602862226,
+      "base": 1.5037928525,
+      "fallback": 1
+    },
+    "saves": {
+      "games": 2607,
+      "observations": 5210,
+      "value": 3.8669349822,
+      "base": 6.0717811022,
+      "fallback": 0,
+      "sample": "played"
+    }
+  }
+}

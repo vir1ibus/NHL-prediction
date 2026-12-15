@@ -1,0 +1,31 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
+
+[secrets]
+files = []
+
+[theme]
+font = "sans-serif"
+baseRadius = "small"
+buttonRadius = "small"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#1F50D2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F8"
+textColor = "#101114"
+borderColor = "#CBD0D9"
+dataframeHeaderBackgroundColor = "#F5F6F8"
+
+[theme.dark]
+primaryColor = "#92B6FF"
+backgroundColor = "#0B0D10"
+secondaryBackgroundColor = "#15181D"
+textColor = "#F4F6F8"
+borderColor = "#48505E"
+dataframeHeaderBackgroundColor = "#15181D"

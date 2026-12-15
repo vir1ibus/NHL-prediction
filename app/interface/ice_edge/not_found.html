@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена · ICE / EDGE</title>
+  <script>
+    let theme;
+    try { theme = localStorage.getItem("ice-edge:theme:v1:/"); } catch {}
+    document.documentElement.dataset.iceTheme = ["light","dark"].includes(theme)
+      ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  <style>
+    :root{color-scheme:light;--bg:#fff;--fg:#101114;--sub:#505c71;--line:#dce1e9;--brand:#1f50d2;--ink:#fff;--surface:#f5f7fb}
+    [data-ice-theme=dark]{color-scheme:dark;--bg:#0b0d10;--fg:#f4f6f8;--sub:#bbc5d4;--line:#343c48;--brand:#92b6ff;--ink:#0b1730;--surface:#15181d}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+    header{padding:18px clamp(20px,3vw,48px);border-bottom:1px solid var(--line)}
+    a{text-decoration:none}
+    header a{color:inherit;font-weight:850;font-size:19px;letter-spacing:-.7px}
+    i{font-style:normal;color:var(--brand)}
+    main{min-height:calc(94svh - 66px);display:grid;place-items:center;padding:24px 16px}
+    section{max-width:100%;text-align:center;padding:clamp(22px,4vw,48px);border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+    small{display:inline-block;font-size:14px;letter-spacing:1px;font-weight:750;color:var(--brand)}
+    h1{margin:.5rem 0;font-size:clamp(22px,3.8vw,32px);line-height:1.2;letter-spacing:-.8px}
+    p{margin:12px 0 26px;color:var(--sub)}
+    main a{display:inline-flex;align-items:center;padding:0 20px;min-height:46px;color:var(--ink);background:var(--brand);border-radius:10px;font-weight:650}
+    a:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+    main a:hover{filter:brightness(.92)}
+  </style>
+</head>
+<body>
+  <header><a href="/" aria-label="ICE / EDGE · Календарь">ICE <i>/</i> EDGE</a></header>
+  <main>
+    <section>
+      <small>404</small>
+      <h1>Страница не найдена</h1>
+      <p>Проверьте адрес или вернитесь к календарю матчей.</p>
+      <a href="/">К календарю</a>
+    </section>
+  </main>
+</body>
+</html>

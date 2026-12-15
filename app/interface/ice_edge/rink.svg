@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ice-edge-rink" viewBox="0 0 474 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" pointer-events="none">
+  <g data-ice="geometry" transform="translate(474 0) rotate(90)">
+    <g class="ice-mark">
+      <rect x="10" y="12" width="280" height="447" rx="65"/>
+      <rect x="14" y="16" width="272" height="439" rx="62" opacity=".45"/>
+      <path d="M15 86H285M15 159H285M15 235H285M15 310H285M15 386H285" opacity=".64"/>
+      <circle cx="150" cy="235" r="43"/>
+      <circle cx="77" cy="130" r="26"/><circle cx="223" cy="130" r="26"/>
+      <circle cx="77" cy="361" r="26"/><circle cx="223" cy="361" r="26"/>
+      <rect data-ice="goal" x="120" y="47" width="60" height="33" rx="8"/>
+      <path d="M130 51V78M140 51V78M150 51V78M160 51V78M170 51V78M123 57H177M123 64H177M123 72H177" opacity=".8"/>
+    </g>
+    <g fill="currentColor" opacity=".58">
+      <circle cx="150" cy="235" r="2"/><circle cx="77" cy="130" r="2"/><circle cx="223" cy="130" r="2"/>
+      <circle cx="77" cy="361" r="2"/><circle cx="223" cy="361" r="2"/>
+    </g>
+    <g class="ice-passing-points" data-ice="markers"></g>
+    <path class="ice-trail" data-ice="trail" d=""/>
+    <g data-ice="puck" transform="translate(76 310)">
+      <ellipse class="ice-shadow" rx="9" ry="5" cy="2"/>
+      <ellipse class="ice-puck" rx="9" ry="5"/>
+    </g>
+  </g>
+</svg>
