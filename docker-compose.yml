@@ -1,0 +1,63 @@
+name: ice-edge
+
+x-common: &common
+  build:
+    context: .
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 45s
+  user: "${ICE_EDGE_UID:-1000}:${ICE_EDGE_GID:-1000}"
+  security_opt:
+    - no-new-privileges:true
+  # Обе службы читают одни и те же выпуски и используют общие блокировки
+  volumes:
+    - type: bind
+      source: ./data
+      target: /app/data
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ./models
+      target: /app/models
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ./runtime
+      target: /app/runtime
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ./config
+      target: /app/config
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  web:
+    <<: *common
+    command: ["python", "-B", "-m", "app.backend.launcher", "--container"]
+    # Оставляем API на внутреннем адресе контейнера
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -B
+        - -c
+        - |
+          from json import load
+          from urllib.request import urlopen
+          with urlopen("http://127.0.0.1:8501/_stcore/health", timeout=3) as response:
+              assert response.read().strip() == b"ok"
+          with urlopen("http://127.0.0.1:8000/health", timeout=8) as response:
+              assert load(response)["data"]["historical_serving_ready"]
+      interval: 30s
+      timeout: 15s
+      start_period: 120s
+      retries: 3
+  worker:
+    <<: *common
+    command: ["python", "-B", "-m", "services.maintenance", "daemon"]
+    mem_limit: 12g
