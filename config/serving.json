@@ -1,0 +1,30 @@
+{
+  "H1_independent": "NOT_EVALUATED",
+  "api_schema_version": "nhl.serving.v1.3",
+  "application_default": "DRAW_GOAL_PERSONAL",
+  "application_ready": true,
+  "application_scope": "RESEARCH_DEMONSTRATION",
+  "automatic_default_switch": false,
+  "automatic_next_stage": false,
+  "demonstration_target": "DRAW_GOAL_PERSONAL",
+  "identity": {
+    "implementation": "c4be0b331243abca7720c437445331a544a421d85e1f1314ba78425c257d387a",
+    "law": "4b0b082da58618cd3d825aebb830a277ba7f511e0ccac07d16aaec17f66e9dfd",
+    "numerical": "f2370a1b29e484872fd8b294ae93233e15032d51c2b74ec700c32653a519ac8f",
+    "parameter": "e76564e0afeac56229176373897fab7e28c639fe85d480c206592c770e6e441b"
+  },
+  "implementation_selection": "OPTIMIZED",
+  "independent_evaluation": "NOT_EVALUATED",
+  "installed_by": "APPROVED_PERSONAL_MODEL",
+  "parent_application_default": "A11_RATE_TIME",
+  "previous_installed_research_demonstration": "DIRECT_SG_ANCHOR",
+  "previous_preferred_research_demonstration": "DIRECT_SG_DRAW",
+  "release": {
+    "calculation_key": "16759bc6ba54bee2199e2fbb77a2c4832f48597c1859612ea0952e11de9be508",
+    "run_id": "2026-12-02_ab6c858cb3de40dab1d620c53ec46b17",
+    "runtime_dir": "model_inputs/serving",
+    "runtime_manifest_sha256": "4c2f1fe6267035b18bda9e92503baa6e5ad0a4264a0079bd97da55b9fa383f9c"
+  },
+  "research_model_selection": "DRAW_GOAL_PERSONAL",
+  "serving_policy_version": "ca1bc1cb97fa6390278a87a9ae8782eebe4aa167def45984c88b319b5b2fe50c"
+}

@@ -1,0 +1,11 @@
+{
+  "availability_mode": "reconstructed",
+  "pool_last_team_games": 10,
+  "pool_days": 30,
+  "windows": [5, 10, 20],
+  "short_history_appearances": 5,
+  "initial_end_season": 2018,
+  "gate_end_season": 2022,
+  "development_season": 2023,
+  "outer_end_season": 2025
+}
