@@ -53,6 +53,13 @@ def title(game, names, facts, zone, *, status=None, status_note=None):
     start = start_at(game)
     tick = score or (start.astimezone(zone).strftime("%H:%M") if start and not facts.finished and not status else "—")
     label = "Счёт за 60 минут" if facts.finished else status or ("Начало матча" if start else "Время уточняется")
+    final = game.get("final_score")
+    phase = game.get("last_period_type")
+    if (facts.finished and score is None and phase in ("REG", "OT", "SO")
+            and isinstance(final, (list, tuple)) and len(final) == 2
+            and all(type(value) is int and value >= 0 for value in final)):
+        tick = f"{final[0]}:{final[1]}"
+        label = {"REG": "Счёт за 60 минут", "OT": "Итог после ОТ", "SO": "Итог по буллитам"}[phase]
     heading = " — ".join(names)
     st.html(f'<header class="ice-centre-head" aria-label="{escape(heading)}" data-game-id="{game["game_id"]}">'
             f'<div class="ice-centre-date"><span>{league}</span><time>{escape(rendered)}</time></div>'

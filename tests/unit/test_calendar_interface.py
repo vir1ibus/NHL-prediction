@@ -19,6 +19,7 @@ from ice_edge.about import SCORES, comparisons, deployed, local_stamp
 from ice_edge.calendar import BoardCalendar, _athletes, covered_day, month_index, nearest_match
 from ice_edge.calendar import history_date
 from ice_edge.comparison import MatchFacts, SCOPE, fill_local_facts
+from ice_edge.match import title
 from ice_edge.search import team_matches
 from services.players import DDL
 from tests.integration.model_metrics import form, recent_time, result_loss
@@ -29,6 +30,25 @@ GAME = dict(game_id=2026020424, season=2026, date="2026-11-28", state="OFF",
 
 
 class PartialMatchFactsTests(unittest.TestCase):
+    def test_title_before_detailed_stats(self):
+        facts = MatchFacts(finished=True, teams={"goals": {}})
+        for phase, final, expected in (
+            ("REG", [0, 3], "0:3</strong><small>Счёт за 60 минут"),
+            ("OT", [4, 3], "4:3</strong><small>Итог после ОТ"),
+            ("SO", [6, 5], "6:5</strong><small>Итог по буллитам"),
+            ("REG", None, "—</strong>"),
+        ):
+            with self.subTest(phase=phase, final=final), patch("ice_edge.match.st.html") as html:
+                title(GAME | dict(final_score=final, last_period_type=phase), ["DAL", "UTA"], facts, MSK)
+                self.assertIn(expected, html.call_args.args[0])
+                self.assertEqual(facts.teams["goals"], {})
+
+    def test_regulation_goals_take_priority_over_final(self):
+        facts = MatchFacts(finished=True, teams={"goals": {"HOME": 3, "AWAY": 3}})
+        with patch("ice_edge.match.st.html") as html:
+            title(GAME | dict(final_score=[4, 3], last_period_type="OT"), ["DAL", "UTA"], facts, MSK)
+            self.assertIn("3:3</strong><small>Счёт за 60 минут", html.call_args.args[0])
+
     def test_outdated_row_does_not_hide_other_players_or_teams(self):
         identity = {key: GAME[key] for key in ("game_id", "date", "season", "home", "away")}
         facts = MatchFacts()

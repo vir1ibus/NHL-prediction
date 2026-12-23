@@ -254,19 +254,26 @@ def final_from_page(doc, game):
         teams = re.findall(r"/logos/([A-Za-z.]+)\.png", row)
         if [club(t) for t in teams] != [game["away"], game["home"]]:
             continue
-        text = re.sub(r"<[^>]*>", " ", row).replace("&nbsp;", " ")
-        hit = re.search(
-            r"(\d+)\s*-\s*(\d+)\s+Final(?:\s*\((OT|SO|Shootout)\))?\s*$", text, re.I
-        )
-        if hit:
-            score = [int(hit[2]), int(hit[1])]
-            period = (hit[3] or "REG").upper()
-            if period == "SHOOTOUT":
-                period = "SO"
-            if score[0] != score[1] and (
-                period == "REG" or abs(score[0] - score[1]) == 1
-            ):
-                return period, score
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.I | re.S)
+        matches = []
+        for cell in cells or [row]:
+            text = re.sub(r"<[^>]*>", " ", cell).replace("&nbsp;", " ")
+            match = re.fullmatch(
+                r"\s*(\d+)\s*-\s*(\d+)\s+Final(?:\s*\((OT|SO|Shootout)\))?\s*", text, re.I
+            )
+            if match:
+                matches.append(match)
+        if len(matches) != 1:
+            continue
+        hit = matches[0]
+        score = [int(hit[2]), int(hit[1])]
+        period = (hit[3] or "REG").upper()
+        if period == "SHOOTOUT":
+            period = "SO"
+        if score[0] != score[1] and (
+            period == "REG" or abs(score[0] - score[1]) == 1
+        ):
+            return period, score
     return None
 
 

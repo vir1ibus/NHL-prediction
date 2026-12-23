@@ -126,6 +126,21 @@ class CalendarTests(unittest.TestCase):
                 money_calendar.final_from_page(page, self.game), (code, [4, 3])
             )
 
+    def test_score_between_win_probabilities(self):
+        page = (
+            '<tr><td>Chance of Winning: 100%</td><td><img src="/logos/TOR.png"></td>'
+            '<td><a href="g.htm?id=2026020001">3 - 0</a><h3>Final</h3></td>'
+            '<td><img src="/logos/BOS.png"></td><td>Chance of Winning: 0%</td></tr>'
+        )
+        self.assertEqual(money_calendar.final_from_page(page, self.game), ("REG", [0, 3]))
+        for invalid in (
+            page.replace("Final", "3rd Period"),
+            page.replace("</tr>", "<td>1 - 2 Final</td></tr>"),
+            page.replace("2026020001", "2026020002"),
+            page.replace("TOR.png", "WSH.png"),
+        ):
+            self.assertIsNone(money_calendar.final_from_page(invalid, self.game))
+
     def test_live_and_conflicting_rows(self):
         for value in (
             "0 - 0",
